@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi Feed Social</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f3f8;
+  color: #252b40;
+}
+
+header {
+  background: #6558d3;
+  color: white;
+  padding: 22px;
+  text-align: center;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+main {
+  max-width: 650px;
+  margin: 30px auto;
+  padding: 15px;
+}
+
+.card {
+  background: white;
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 3px 12px #00000010;
+}
+
+textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  resize: vertical;
+  font-family: Arial;
+}
+
+button {
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  cursor: pointer;
+  background: #6558d3;
+  color: white;
+  margin-top: 10px;
+}
+
+button:hover {
+  opacity: .85;
+}
+
+.post-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  background: #e6e1ff;
+  color: #6558d3;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+
+.post p {
+  line-height: 1.5;
+}
+
+.like {
+  background: #f0edff;
+  color: #6558d3;
+}
+
+.comment-input {
+  width: 75%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.comments {
+  color: #555;
+  font-size: 14px;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #888;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  💜 Mi Feed Social
+</header>
+
+<main>
+
+<section class="card">
+  <h2>¿Qué estás pensando?</h2>
+
+  <textarea id="newPost" rows="3"
+  placeholder="Comparte algo con tus amigos..."></textarea>
+
+  <button onclick="publishPost()">Publicar</button>
+</section>
+
+<section id="feed">
+
+<article class="card post">
+
+<div class="post-header">
+  <div class="avatar">AM</div>
+  <div>
+    <strong>Andrea Martínez</strong><br>
+    <small>Hace 10 minutos</small>
+  </div>
+</div>
+
+<p>¡Hola a todos! Bienvenidos a mi nuevo espacio social. 💜</p>
+
+<button class="like" onclick="likePost(this)">
+  ♡ Me gusta (0)
+</button>
+
+<div class="comments"></div>
+
+<div>
+  <input class="comment-input"
+  placeholder="Escribe un comentario...">
+
+  <button onclick="commentPost(this)">Enviar</button>
+</div>
+
+</article>
+
+<article class="card post">
+
+<div class="post-header">
+  <div class="avatar">JL</div>
+  <div>
+    <strong>Juan López</strong><br>
+    <small>Hace 30 minutos</small>
+  </div>
+</div>
+
+<p>Hoy es un excelente día para aprender algo nuevo. 🚀</p>
+
+<button class="like" onclick="likePost(this)">
+  ♡ Me gusta (0)
+</button>
+
+<div class="comments"></div>
+
+<div>
+  <input class="comment-input"
+  placeholder="Escribe un comentario...">
+
+  <button onclick="commentPost(this)">Enviar</button>
+</div>
+
+</article>
+
+</section>
+</main>
+
+<footer>
+  © 2026 Mi Feed Social | Proyecto educativo
+</footer>
+
+<script>
+
+function publishPost() {
+
+  const input = document.getElementById("newPost");
+  const content = input.value.trim();
+
+  if (!content) {
+    alert("Escribe algo antes de publicar.");
+    return;
+  }
+
+  const post = document.createElement("article");
+  post.className = "card post";
+
+  const header = document.createElement("div");
+  header.className = "post-header";
+  header.innerHTML =
+  '<div class="avatar">TÚ</div><div><strong>Mi perfil</strong><br><small>Ahora</small></div>';
+
+  const paragraph = document.createElement("p");
+  paragraph.textContent = content;
+
+  const like = document.createElement("button");
+  like.className = "like";
+  like.textContent = "♡ Me gusta (0)";
+  like.onclick = function() {
+    likePost(like);
+  };
+
+  const comments = document.createElement("div");
+  comments.className = "comments";
+
+  const area = document.createElement("div");
+
+  const commentInput = document.createElement("input");
+  commentInput.className = "comment-input";
+  commentInput.placeholder = "Escribe un comentario...";
+
+  const send = document.createElement("button");
+  send.textContent = "Enviar";
+  send.onclick = function() {
+    commentPost(send);
+  };
+
+  area.append(commentInput, send);
+  post.append(header, paragraph, like, comments, area);
+
+  document.getElementById("feed").prepend(post);
+
+  input.value = "";
+}
+
+function likePost(button) {
+
+  let count = Number(button.dataset.likes || 0);
+
+  count++;
+
+  button.dataset.likes = count;
+  button.textContent = "♥ Me gusta (" + count + ")";
+}
+
+function commentPost(button) {
+
+  const area = button.parentElement;
+  const input = area.querySelector("input");
+  const text = input.value.trim();
+
+  if (!text) return;
+
+  const comment = document.createElement("p");
+  comment.textContent = "💬 " + text;
+
+  area.parentElement
+  .querySelector(".comments")
+  .append(comment);
+
+  input.value = "";
+}
+
+</script>
+
+</body>
+</html>
